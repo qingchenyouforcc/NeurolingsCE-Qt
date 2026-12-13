@@ -20,7 +20,8 @@ MascotCommandService 回到这里。阶段二 app-server client 由 Manager 持�
 | ManagerRuntimeState.hpp | 保存运行时组合状态：环境控制器、timer、路径、模板/会话 store、GUI 所有权的 CodexAppServerClient、刷新集合、计数器和关闭/CLI 标志；客户端仅由 Codex 页面显式连接，关闭时先取消审批并停止进程。 |
 | ManagerRuntimeHelpers.hpp | 提供引擎 subtick 常量（4）和把回调切到 GUI 线程的通用辅助函数。 |
 | ManagerEnvironmentController.hpp | 声明每屏幕 shijima::mascot::environment 的创建、更新、尺度、拖离阈值、繁殖和活动窗口设置。 |
-| ManagerEnvironmentController.cc | 实现屏幕几何、工作区/地板/天花板/光标、active window、窗口推动策略、detach、scale 和多屏环境更新。 |
+| ManagerEnvironmentController.cc | 每次更新读取屏幕或沙盒几何，调用 ManagerScreenBounds 设置边界，更新光标、active window、窗口推动策略、detach 和 scale。 |
+| ManagerScreenBounds.hpp | 将 Qt 屏幕和可用区域映射到引擎边界。macOS 的天花板、地板和长距离下落均使用可用区域，其他平台保留长距离下落穿过任务栏的行为。 |
 | ManagerEnvironmentSync.cc | Manager 层包装；增删屏幕、切换 windowed sandbox、重建 mascot widget、恢复 inspector 与位置。 |
 | MascotTemplateStore.hpp | 模板所有权、名称/id 兼容索引及引擎 factory 注册接口。 |
 | MascotTemplateStore.cc | 同步注册/注销 factory、加载/替换模板、维护 native package 与默认 @ 模板。 |

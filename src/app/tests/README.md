@@ -1,6 +1,12 @@
 # 应用层验证目录
 
-# 应用层专项测试
+## 屏幕边界
+
+`ScreenBoundsTests.cc` 使用模拟屏幕矩形验证 macOS 菜单栏、Dock、负坐标副屏、
+可用区域变化以及其他平台的长距离下落边界。目标 `NeurolingsCEScreenTests`
+无需图形会话，在各平台运行同一组测试。
+
+## Codex app-server
 
 历史 `NeurolingsCETests` 和 `NeurolingsCEBubbleTests` 生成目标仍不恢复。Codex
 app-server 阶段使用一个边界清晰的小型目标 `NeurolingsCECodexTests`，仅覆盖
@@ -14,8 +20,8 @@ store 上限及最早请求顺序。QProcess 端仍保持边界约束，真实 a
 
 目标链接 Qt Core/Network/Widgets，并注册到 CTest。Linux CI 运行时设置
 `QT_QPA_PLATFORM=offscreen`；Windows/macOS 使用各自 Qt runner 的默认测试平台。
-Debug workflow 必须显式构建 `NeurolingsCE`、`NeurolingsCECli` 和
-`NeurolingsCECodexTests`，随后运行：
+Debug workflow 必须显式构建 `NeurolingsCE`、`NeurolingsCECli`、
+`NeurolingsCECodexTests` 和 `NeurolingsCEScreenTests`，随后运行：
 
 ```text
 ctest --test-dir build --output-on-failure

@@ -19,6 +19,7 @@
 #include "ManagerEnvironmentController.hpp"
 
 #include "MascotSessionStore.hpp"
+#include "ManagerScreenBounds.hpp"
 #include "ManagerRuntimeHelpers.hpp"
 #include "shijima-qt/AppLog.hpp"
 #include "shijima-qt/ui/mascot/ShijimaWidget.hpp"
@@ -158,29 +159,7 @@ void ManagerEnvironmentController::updateScreen(QScreen *screen,
         available = screen->availableGeometry();
     }
 
-    int taskbarHeight = geometry.bottom() - available.bottom();
-    int statusBarHeight = available.top() - geometry.top();
-    if (taskbarHeight < 0) {
-        taskbarHeight = 0;
-    }
-    if (statusBarHeight < 0) {
-        statusBarHeight = 0;
-    }
-
-    env->screen = { (double)geometry.top() + statusBarHeight,
-        (double)geometry.right(),
-        (double)geometry.bottom(),
-        (double)geometry.left() };
-    // The floor excludes taskbars while the ceiling and work area still use
-    // the full screen geometry for physics and collision behavior.
-    env->floor = { (double)geometry.bottom() - taskbarHeight,
-        (double)geometry.left(), (double)geometry.right() };
-    env->work_area = { (double)geometry.top(),
-        (double)geometry.right(),
-        (double)geometry.bottom() - taskbarHeight,
-        (double)geometry.left() };
-    env->ceiling = { (double)geometry.top(), (double)geometry.left(),
-        (double)geometry.right() };
+    ShijimaManagerRuntimeInternal::setScreenBounds(*env, geometry, available);
     if (!windowedMode && m_currentWindow.available &&
         std::fabs(m_currentWindow.x) > 1 && std::fabs(m_currentWindow.y) > 1)
     {
