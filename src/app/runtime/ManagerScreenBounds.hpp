@@ -21,12 +21,14 @@ inline void setScreenBounds(shijima::mascot::environment &env,
         available = geometry;
     }
 
-    // Long falls temporarily use screen.bottom as the floor. On macOS the
-    // entire simulation, including that override, must stay clear of the Dock.
+    // Keep the physical bottom for long falls, which temporarily override
+    // the normal floor to pass through the taskbar or Dock.
     QRect screen = geometry;
     QRect work = geometry;
     if (policy == ScreenPolicy::MacOS) {
-        screen = work = available;
+        work = available;
+        screen = available;
+        screen.setBottom(geometry.bottom());
     }
     else {
         screen.setTop(available.top());

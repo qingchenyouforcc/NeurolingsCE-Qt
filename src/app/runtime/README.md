@@ -21,7 +21,7 @@ MascotCommandService 回到这里。阶段二 app-server client 由 Manager 持�
 | ManagerRuntimeHelpers.hpp | 提供引擎 subtick 常量（4）和把回调切到 GUI 线程的通用辅助函数。 |
 | ManagerEnvironmentController.hpp | 声明每屏幕 shijima::mascot::environment 的创建、更新、尺度、拖离阈值、繁殖和活动窗口设置。 |
 | ManagerEnvironmentController.cc | 每次更新读取屏幕或沙盒几何，调用 ManagerScreenBounds 设置边界，更新光标、active window、窗口推动策略、detach 和 scale。 |
-| ManagerScreenBounds.hpp | 将 Qt 屏幕和可用区域映射到引擎边界。macOS 的天花板、地板和长距离下落均使用可用区域，其他平台保留长距离下落穿过任务栏的行为。 |
+| ManagerScreenBounds.hpp | 将 Qt 屏幕和可用区域映射到引擎边界。macOS 的天花板和普通地板使用可用区域。各平台保留屏幕实际底边，供长距离下落穿过任务栏或 Dock。 |
 | ManagerEnvironmentSync.cc | Manager 层包装；增删屏幕、切换 windowed sandbox、重建 mascot widget、恢复 inspector 与位置。 |
 | MascotTemplateStore.hpp | 模板所有权、名称/id 兼容索引及引擎 factory 注册接口。 |
 | MascotTemplateStore.cc | 同步注册/注销 factory、加载/替换模板、维护 native package 与默认 @ 模板。 |

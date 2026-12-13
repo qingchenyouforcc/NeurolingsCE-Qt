@@ -3,7 +3,7 @@
 ## 屏幕边界
 
 `ScreenBoundsTests.cc` 使用模拟屏幕矩形验证 macOS 菜单栏、Dock、负坐标副屏、
-可用区域变化以及其他平台的长距离下落边界。目标 `NeurolingsCEScreenTests`
+可用区域变化以及各平台普通下落与穿透下落的不同落点。目标 `NeurolingsCEScreenTests`
 无需图形会话，在各平台运行同一组测试。
 
 ## Codex app-server

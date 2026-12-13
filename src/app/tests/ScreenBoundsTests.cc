@@ -19,7 +19,7 @@ private slots:
         QCOMPARE(env.floor.y, 719.0);
         QCOMPARE(env.work_area.bottom, env.floor.y);
         // The long-fall override takes its landing position from screen.bottom.
-        QCOMPARE(env.screen.bottom, env.floor.y);
+        QCOMPARE(env.screen.bottom, 799.0);
 
         setScreenBounds(env, screen, screen, ScreenPolicy::MacOS);
         QCOMPARE(env.ceiling.y, -200.0);
