@@ -20,6 +20,9 @@
 #include "../../runtime/ManagerRuntimeState.hpp"
 #include "../ManagerUiState.hpp"
 #include "../ManagerUiHelpers.hpp"
+#include "MascotCategories.hpp"
+#include "ElaComboBox.h"
+#include "ElaMenu.h"
 #include <QBoxLayout>
 #include <QDesktopServices>
 #include <QFrame>
@@ -27,6 +30,7 @@
 #include <QListWidget>
 #include <QPainter>
 #include <QResizeEvent>
+#include <QSignalBlocker>
 #include <QSizePolicy>
 #include <QStyleOptionFocusRect>
 #include <QUrl>
@@ -281,6 +285,108 @@ void ShijimaManager::setupHomePage() {
     auto *librarySurfaceLayout = new QVBoxLayout(librarySurface);
     librarySurfaceLayout->setContentsMargins(8, 8, 8, 8);
 
+    auto *categoryRow = new QHBoxLayout;
+    auto *filter = new ElaComboBox(librarySurface);
+    filter->setAccessibleName(tr("Filter by category"));
+    filter->setSizePolicy(QSizePolicy::Ignored, QSizePolicy::Fixed);
+    filter->setMinimumWidth(100);
+    auto *organize = createHomeCommand(librarySurface, tr("Organize"),
+        tr("Manage categories or move selected mascots."), ElaIconType::Tags);
+    categoryRow->addWidget(filter, 1);
+    categoryRow->addWidget(organize);
+    librarySurfaceLayout->addLayout(categoryRow);
+
+    auto populate = [this, filter](MascotCategories const& categories) {
+        QSignalBlocker blocker(filter);
+        filter->clear();
+        filter->addItem(tr("All mascots"));
+        filter->addItem(tr("Uncategorized"), QString {});
+        for (auto const& name : categories.names()) {
+            filter->addItem(name, name);
+        }
+        filter->setCurrentIndex(m_ui->categoryFilter
+            ? filter->findData(*m_ui->categoryFilter) : 0);
+        filter->setToolTip(filter->currentText());
+    };
+    populate(MascotCategories(*m_settings));
+    connect(filter, &QComboBox::currentIndexChanged, this, [this, filter](int index) {
+        m_ui->categoryFilter = index > 0
+            ? std::optional<QString>(filter->currentData().toString()) : std::nullopt;
+        filter->setToolTip(filter->currentText());
+        refreshListWidget();
+    });
+    connect(organize, &ElaToolButton::clicked, this, [this, organize, populate]() {
+        QStringList selected;
+        for (auto *item : m_ui->listWidget->selectedItems()) {
+            selected.append(item->text());
+        }
+        auto current = m_ui->categoryFilter.value_or(QString {});
+        ElaMenu menu(organize);
+        auto *create = menu.addAction(selected.isEmpty()
+            ? tr("New category...") : tr("Move to new category..."));
+        auto *rename = menu.addAction(tr("Rename category..."));
+        auto *remove = menu.addAction(tr("Delete category..."));
+        rename->setEnabled(!current.isEmpty());
+        remove->setEnabled(!current.isEmpty());
+        menu.addSeparator();
+        auto *move = menu.addMenu(tr("Move selected to"));
+        move->setEnabled(!selected.isEmpty());
+        move->addAction(tr("Uncategorized"))->setData(QString {});
+        MascotCategories categories(*m_settings);
+        for (auto name : categories.names()) {
+            auto label = name;
+            move->addAction(label.replace("&", "&&"))->setData(name);
+        }
+        auto *action = menu.exec(organize->mapToGlobal(organize->rect().bottomLeft()));
+        if (!action) {
+            return;
+        }
+        if (action == create || action == rename) {
+            QString oldName = action == rename ? current : QString {};
+            QString name;
+            if (!ShijimaManagerUiInternal::showThemedTextInput(this, action->text(),
+                    tr("Category name:"), oldName, &name, tr("Save"), tr("Cancel"))) {
+                return;
+            }
+            name = name.trimmed();
+            if (name.compare(tr("All mascots"), Qt::CaseInsensitive) == 0 ||
+                name.compare(tr("Uncategorized"), Qt::CaseInsensitive) == 0 ||
+                !categories.addOrRename(oldName, name)) {
+                ShijimaManagerUiInternal::showThemedWarning(this, tr("Category name"),
+                    tr("Choose a unique category name of 1 to 64 characters."));
+                return;
+            }
+            if (action == create) {
+                categories.assign(selected, name);
+            }
+            m_ui->categoryFilter = name;
+        } else if (action == remove) {
+            if (!ShijimaManagerUiInternal::showThemedQuestion(this, tr("Delete category"),
+                    tr("Delete this category? Its mascots will become uncategorized."),
+                    tr("Delete"), tr("Cancel"), true)) {
+                return;
+            }
+            categories.remove(current);
+            m_ui->categoryFilter.reset();
+        } else if (action->data().isValid()) {
+            m_ui->categoryFilter = action->data().toString();
+            categories.assign(selected, *m_ui->categoryFilter);
+        } else {
+            return;
+        }
+        categories.save(*m_settings);
+        populate(categories);
+        refreshListWidget();
+    });
+
+    auto *emptyCategory = new QLabel(
+        tr("No mascots in this category. Select mascots under All mascots, then choose Organize."),
+        librarySurface);
+    emptyCategory->setWordWrap(true);
+    emptyCategory->setAlignment(Qt::AlignCenter);
+    m_ui->emptyCategoryLabel = emptyCategory;
+    librarySurfaceLayout->addWidget(emptyCategory, 1);
+
     m_ui->listWidget->setParent(librarySurface);
     m_ui->listWidget->setUniformItemSizes(true);
     m_ui->listWidget->setAccessibleName(tr("Mascot Library"));
@@ -378,7 +484,9 @@ void ShijimaManager::setupHomePage() {
     setTabOrder(btnSpawn, btnImport);
     setTabOrder(btnImport, btnRefresh);
     setTabOrder(btnRefresh, btnFolder);
-    setTabOrder(btnFolder, m_ui->listWidget);
+    setTabOrder(btnFolder, filter);
+    setTabOrder(filter, organize);
+    setTabOrder(organize, m_ui->listWidget);
     setTabOrder(m_ui->listWidget, emptyImportButton);
     setTabOrder(emptyImportButton, btnDelete);
     applyHomeTheme(m_ui->homePage);

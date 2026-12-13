@@ -594,6 +594,10 @@ target_link_libraries(NeurolingsCE PRIVATE shimejifinder)
 
 if(TARGET Qt6::Test)
   enable_testing()
+  add_executable(NeurolingsCECategoryTests src/app/tests/MascotCategoryTests.cc)
+  target_link_libraries(NeurolingsCECategoryTests PRIVATE Qt6::Core Qt6::Test)
+  add_test(NAME NeurolingsCECategoryTests COMMAND NeurolingsCECategoryTests)
+
   add_executable(NeurolingsCEScreenTests src/app/tests/ScreenBoundsTests.cc)
   target_include_directories(NeurolingsCEScreenTests PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}/src/app/core/shijima-engine

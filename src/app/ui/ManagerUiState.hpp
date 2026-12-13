@@ -19,6 +19,7 @@
 #pragma once
 
 #include <memory>
+#include <optional>
 
 #include <QColor>
 #include <QString>
@@ -40,6 +41,8 @@ struct ShijimaManagerUiState {
     QAction *windowedModeAction = nullptr;
     QWidget *sandboxWidget = nullptr;
     QListWidget *listWidget = nullptr;
+    std::optional<QString> categoryFilter;
+    QLabel *emptyCategoryLabel = nullptr;
     QTranslator *translator = nullptr;
     QTranslator *qtTranslator = nullptr;
     QString currentLanguage = "en";

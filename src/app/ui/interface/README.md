@@ -8,7 +8,8 @@ interface 目录实现 Manager 主窗口的页面层。Navigation 负责页面�
 |---|---|
 | ManagerNavigation.cc | 建立 Home、Create、Combinations、Codex、Settings、About 页面并处理侧栏导航。 |
 | ManagerCodexPage.cc | Codex app-server 单活动 thread 页面：滚动卡片式连接/恢复、ElaComboBox 模式选择、turn 控制、工作区与短标识状态、Plan/回复只读区、审批与 requestUserInput 卡片及 pending 导航徽标；ElaScrollArea/ElaScrollBar/ElaPlainTextEdit/ElaRadioButton 和主题色、键盘焦点、空状态跟随 ElaWidgetTools。 |
-| ManagerHomePage.cc | mascot library 主页：列表/详情、spawn/random、导入、刷新、打开目录、响应式布局和主题；页面表面/标签跟随 ElaThemeColor，保留 QListWidget 的键盘选择和滚动条主题。 |
+| ManagerHomePage.cc | mascot library 主页：分类筛选与批量移动、列表/详情、spawn/random、导入、刷新、打开目录、响应式布局和主题；页面表面/标签跟随 ElaThemeColor，保留 QListWidget 的键盘选择和滚动条主题。 |
+| MascotCategories.hpp | 在 QSettings 的 library/categories 中按模板名保存单一分类归属和分类列表，支持空分类、重命名、删除和筛选，不修改安装包。 |
 | ManagerStorePage.cc | 商店目录浏览与筛选、ElaComboBox 标签选择和 ElaScrollBar 列表滚动、配置诊断/缓存清理、状态横幅、详情、下载/安装/取消操作、GitHub Device Flow 登录和提交入口；通过 MascotStoreCoordinator 消费核心状态。 |
 | MascotStoreUi.hpp | 商店页面 QWidget 指针和可见状态（筛选、空状态、状态横幅、下载进度、索引刷新、登录配置）的集中所有权描述。 |
 | ManagerCreatePage.cc | legacy Shimeji archive 检查/转换：ElaScrollArea/ElaScrollBar 滚动容器、ElaPlainTextEdit 元数据/结果编辑器、异步分析、候选选择、info.json 编辑、校验和选中项导入。 |

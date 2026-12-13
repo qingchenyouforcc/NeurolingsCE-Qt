@@ -25,6 +25,7 @@
 #include "ManagerRuntimeState.hpp"
 #include "../ui/ManagerUiState.hpp"
 #include "../ui/ManagerUiHelpers.hpp"
+#include "../ui/interface/MascotCategories.hpp"
 #include <filesystem>
 #include <iterator>
 #include <memory>
@@ -40,6 +41,7 @@
 #include <QRandomGenerator>
 #include <QScreen>
 #include <QSettings>
+#include <QSignalBlocker>
 
 using namespace shijima;
 
@@ -184,10 +186,16 @@ void ShijimaManager::refreshListWidget() {
         selectedNames.insert(item->text());
     }
 
+    // Restore multi-selection as one change, then update the details once.
+    QSignalBlocker blockSelection(m_ui->listWidget);
     m_ui->listWidget->clear();
+    MascotCategories categories(*m_settings);
     auto names = m_runtime->templates.loadedMascots().keys();
     names.sort(Qt::CaseInsensitive);
     for (auto &name : names) {
+        if (!categories.matches(name, m_ui->categoryFilter)) {
+            continue;
+        }
         auto item = new QListWidgetItem;
         item->setText(name);
         auto *data = m_runtime->templates.loadedMascots()[name];
@@ -202,11 +210,12 @@ void ShijimaManager::refreshListWidget() {
             tooltip.append(tr("Author: %1").arg(data->metadata().author));
         }
         item->setToolTip(tooltip.join(QLatin1Char('\n')));
+        m_ui->listWidget->addItem(item);
         if (selectedNames.contains(name)) {
             item->setSelected(true);
         }
-        m_ui->listWidget->addItem(item);
     }
+    blockSelection.unblock();
     m_runtime->listItemsToRefresh.clear();
     updateSelectedMascotDetails();
     updateStatusBar();
@@ -351,6 +360,9 @@ bool ShijimaManager::removeMascotTemplate(QString const& name,
         return false;
     }
 
+    MascotCategories categories(*m_settings);
+    categories.assign({ name }, {});
+    categories.save(*m_settings);
     reloadMascot(name);
     refreshListWidget();
     return true;

@@ -114,7 +114,7 @@ jobs:
           # CLI, screen bounds and app-server tests must be buildable on every
           # matrix runner. macapp is a packaging wrapper and is built below.
           cmake --build build --parallel --config Debug \
-            --target NeurolingsCE NeurolingsCECli NeurolingsCECodexTests NeurolingsCEScreenTests
+            --target NeurolingsCE NeurolingsCECli NeurolingsCECodexTests NeurolingsCEScreenTests NeurolingsCECategoryTests
 
       - name: Build macOS app bundle
         if: matrix.platform.host == 'mac'

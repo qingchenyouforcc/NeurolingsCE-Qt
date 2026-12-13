@@ -536,7 +536,6 @@ void ShijimaManager::updateSelectedMascotDetails() {
         return;
     }
 
-    bool hasTemplates = m_ui->listWidget != nullptr && m_ui->listWidget->count() > 0;
     const auto& loadedMascots = m_runtime->templates.loadedMascots();
     bool hasImportedTemplates = false;
     for (auto *templateData : loadedMascots) {
@@ -548,11 +547,15 @@ void ShijimaManager::updateSelectedMascotDetails() {
     if (m_ui->mascotEmptyStateWidget != nullptr) {
         m_ui->mascotEmptyStateWidget->setVisible(!hasImportedTemplates);
     }
+    bool emptyCategory = hasImportedTemplates && m_ui->listWidget->count() == 0;
+    if (m_ui->emptyCategoryLabel != nullptr) {
+        m_ui->emptyCategoryLabel->setVisible(emptyCategory);
+    }
     if (m_ui->listWidget != nullptr) {
-        m_ui->listWidget->setVisible(hasImportedTemplates);
+        m_ui->listWidget->setVisible(hasImportedTemplates && !emptyCategory);
     }
     if (m_ui->spawnRandomButton != nullptr) {
-        m_ui->spawnRandomButton->setEnabled(hasTemplates);
+        m_ui->spawnRandomButton->setEnabled(!loadedMascots.isEmpty());
     }
 
     MascotData *data = nullptr;

@@ -3,6 +3,70 @@
 <TS version="2.1" language="zh_CN">
 <context>
     <name>ShijimaManager</name>
+    <message>
+        <source>Filter by category</source>
+        <translation>按分类筛选</translation>
+    </message>
+    <message>
+        <source>Organize</source>
+        <translation>整理</translation>
+    </message>
+    <message>
+        <source>Manage categories or move selected mascots.</source>
+        <translation>管理分类或移动选中的桌宠。</translation>
+    </message>
+    <message>
+        <source>All mascots</source>
+        <translation>全部桌宠</translation>
+    </message>
+    <message>
+        <source>Uncategorized</source>
+        <translation>未分类</translation>
+    </message>
+    <message>
+        <source>New category...</source>
+        <translation>新建分类…</translation>
+    </message>
+    <message>
+        <source>Move to new category...</source>
+        <translation>移至新分类…</translation>
+    </message>
+    <message>
+        <source>Rename category...</source>
+        <translation>重命名分类…</translation>
+    </message>
+    <message>
+        <source>Delete category...</source>
+        <translation>删除分类…</translation>
+    </message>
+    <message>
+        <source>Move selected to</source>
+        <translation>将选中的桌宠移至</translation>
+    </message>
+    <message>
+        <source>Category name:</source>
+        <translation>分类名称：</translation>
+    </message>
+    <message>
+        <source>Category name</source>
+        <translation>分类名称</translation>
+    </message>
+    <message>
+        <source>Choose a unique category name of 1 to 64 characters.</source>
+        <translation>请输入 1 至 64 个字符的分类名称，不能与已有分类重名。</translation>
+    </message>
+    <message>
+        <source>Delete category</source>
+        <translation>删除分类</translation>
+    </message>
+    <message>
+        <source>Delete this category? Its mascots will become uncategorized.</source>
+        <translation>确定删除此分类吗？其中的桌宠将移至“未分类”。</translation>
+    </message>
+    <message>
+        <source>No mascots in this category. Select mascots under All mascots, then choose Organize.</source>
+        <translation>此分类暂无桌宠。请在“全部桌宠”中选中桌宠，再点击“整理”。</translation>
+    </message>
     <!-- Tray menu strings -->
     <message>
         <source>Hide</source>

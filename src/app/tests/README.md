@@ -1,5 +1,10 @@
 # 应用层验证目录
 
+## 桌宠分类
+
+`MascotCategoryTests.cc` 使用临时 INI 文件验证分类持久化、批量移动、筛选、
+重命名、删除和无效名称处理。目标 `NeurolingsCECategoryTests` 无需图形会话。
+
 ## 屏幕边界
 
 `ScreenBoundsTests.cc` 使用模拟屏幕矩形验证 macOS 菜单栏、Dock、负坐标副屏、
@@ -21,7 +26,7 @@ store 上限及最早请求顺序。QProcess 端仍保持边界约束，真实 a
 目标链接 Qt Core/Network/Widgets，并注册到 CTest。Linux CI 运行时设置
 `QT_QPA_PLATFORM=offscreen`；Windows/macOS 使用各自 Qt runner 的默认测试平台。
 Debug workflow 必须显式构建 `NeurolingsCE`、`NeurolingsCECli`、
-`NeurolingsCECodexTests` 和 `NeurolingsCEScreenTests`，随后运行：
+`NeurolingsCECodexTests`、`NeurolingsCECategoryTests` 和 `NeurolingsCEScreenTests`，随后运行：
 
 ```text
 ctest --test-dir build --output-on-failure

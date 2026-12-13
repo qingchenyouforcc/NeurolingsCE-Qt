@@ -14,9 +14,9 @@
 |---|---|---|
 | cli | CLI 参数解析、IPC/独立运行时执行、文本/JSON 输出 | cli/README.md |
 | core | 应用核心服务和跨层数据契约 | core/README.md |
-| runtime | ShijimaManager 的生命周期、屏幕环境与平台边界、模板和会话 | runtime/README.md |
-| tests | 屏幕边界和 Codex app-server 回归测试 | tests/README.md |
-| ui | 主窗口、页面、托盘、mascot 控件、菜单和对话框 | ui/README.md |
+| runtime | ShijimaManager 的生命周期、屏幕环境与平台边界、模板列表筛选和会话 | runtime/README.md |
+| tests | 桌宠分类、屏幕边界和 Codex app-server 回归测试 | tests/README.md |
+| ui | 主窗口、桌宠分类、页面、托盘、mascot 控件、菜单和对话框 | ui/README.md |
 
 core 下的引擎目录另有一组更细的导航：
 

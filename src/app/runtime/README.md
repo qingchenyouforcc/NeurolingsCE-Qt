@@ -27,7 +27,7 @@ MascotCommandService 回到这里。阶段二 app-server client 由 Manager 持�
 | MascotTemplateStore.cc | 同步注册/注销 factory、加载/替换模板、维护 native package 与默认 @ 模板。 |
 | MascotSessionStore.hpp | 稳定的 mascot widget 列表、id 映射、待删除标记、CLI label 和临时 label 生命周期。 |
 | MascotSessionStore.cc | 创建/查询/删除/遍历会话，按 id/name/label 解析目标，并在 tick 后提交延迟销毁。 |
-| ManagerMascotRuntime.cc | 加载/刷新/删除模板，spawn、随机 spawn、Codex 通知、主 tick、繁殖请求和兼容 facade。 |
+| ManagerMascotRuntime.cc | 加载/刷新/删除模板，按当前分类重建主页列表，删除包时清除其分类归属；spawn、随机 spawn、Codex 通知、主 tick、繁殖请求和兼容 facade。分类不影响模板库或随机选择范围。 |
 | ManagerImportWorkflow.cc | 同步或 QtConcurrent 异步导入 mascot 文件、模板目录和 legacy archive，处理窗口拖放、进度对话框、主线程回调和首次显示延迟导入。 |
 | ManagerLifecycle.cc | singleton 构造/终止、timer、tray/API 关闭、保存组合、顶层 mascot 清理和 GUI 线程同步入口。 |
 | CodexAppServerClient（由 core/codex 提供） | 单个显式连接的 app-server QProcess、thread/turn 状态、approval/input pending、Plan/reply reducer 和 fail-closed 关闭流程；runtime 只负责装配与生命周期，不解析协议字段。 |
