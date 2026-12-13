@@ -41,7 +41,7 @@ jobs:
             qt_install_name: mingw_64
             artifact_suffix: x86_64
             artifact_path: build/bin/
-          - name: macos-14
+          - name: macos-15
             host: mac
             qt_arch: clang_64
             qt_install_name: macos

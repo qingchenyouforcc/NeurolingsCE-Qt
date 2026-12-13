@@ -48,7 +48,7 @@ jobs:
             artifact_name: windows-x86_64
             artifact_path: build/bin/
 
-          - runner: macos-14
+          - runner: macos-15
             host: mac
             qt_arch: clang_64
             qt_install_name: macos
