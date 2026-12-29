@@ -6,9 +6,9 @@
 **[English](README_EN.md) | 中文**
 
 > [!NOTE]
-**该项目原将于9~10月开始迁移至Rust，因为现实原因所以迁移停滞，感兴趣的开发者可加群125081756**
+**该项目原将于9~10月开始迁移至Rust，考虑实际情况后调整为第二路线，感兴趣的开发者可加群125081756**
 > 
-> **当前项目保持不定期更新，并行开发**
+> **当前项目仍为主路线，保持不定期更新，并行开发**
 >
 
 **Available on AppImage Catalog** [NeurolingsCE-Qt](https://appimage.github.io/NeurolingsCE-Qt)
