@@ -15,7 +15,7 @@
 
 当前发布版本为 [v0.5.3](https://github.com/qingchenyouforcc/NeurolingsCE-Qt/releases/tag/0.5.3)。
 
-**用户侧全栈式桌宠引擎及管理程序**
+**用户侧全栈式桌宠引擎及管理程序，低内存占用，高功能性，高扩展性**
 
 跨平台桌面看板娘（Shimeji）应用，基于 [Shijima-Qt](https://github.com/pixelomer/Shijima-Qt) 深度修改而来。
 
