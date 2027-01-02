@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [0.5.4] - 2027-01-02
+
+### ✨ Added / 新增功能
+
+- Organize templates into categories, move several at once and filter the library. Deleting a category keeps its mascots. / 模板库支持分类、批量移动和筛选。删除分类后，桌宠会回到“未分类”。（#26）
+
+### 🐛 Fixed / 问题修复
+
+- On macOS, mascots climb below the menu bar and normally land above the Dock. Long falls can still pass through the Dock to the bottom of the screen. / macOS 上，桌宠攀爬时停在菜单栏下方，通常落在 Dock 上方，长距离下落时仍可穿过 Dock 到达屏幕底部。（#24、#25）
+- Update checks now use the renamed repository. Download this release manually if you use 0.5.3. / 修复仓库更名后更新检查返回 404 的问题。请从发布页手动升级 0.5.3。
+
+---
+
 ## [0.5.3] - 2026-08-12
 
 ### 🚀 Major Changes / 重大变更
@@ -387,6 +400,9 @@ As a community version of the Neuro mascot, NeurolingsCE is a complete port of t
 
 ## Contributors / 贡献者
 
+### [0.5.4]
+- [@qingchenyouforcc](https://github.com/qingchenyouforcc) - Mascot categories, macOS screen boundaries and release maintenance / 桌宠分类、macOS 屏幕边界与版本维护
+
 ### [0.5.3]
 - [@qingchenyouforcc](https://github.com/qingchenyouforcc) - Fluent manager UI, embedded About, Codex app-server, Simplified Chinese localization, and release metadata / Fluent 管理器界面、嵌入式关于页、Codex app-server、简体中文本地化与发布元数据
 
@@ -428,7 +444,8 @@ As a community version of the Neuro mascot, NeurolingsCE is a complete port of t
 
 ---
 
-[0.5.3]: https://github.com/qingchenyouforcc/NeurolingsCE/compare/0.5.2...0.5.3
+[0.5.4]: https://github.com/qingchenyouforcc/NeurolingsCE-Qt/compare/0.5.3...0.5.4
+[0.5.3]: https://github.com/qingchenyouforcc/NeurolingsCE-Qt/compare/0.5.2...0.5.3
 [0.5.2]: https://github.com/qingchenyouforcc/NeurolingsCE/compare/0.5.1...0.5.2
 [0.5.1]: https://github.com/qingchenyouforcc/NeurolingsCE/compare/0.5.0...0.5.1
 [0.5.0]: https://github.com/qingchenyouforcc/NeurolingsCE/compare/0.4.1...0.5.0

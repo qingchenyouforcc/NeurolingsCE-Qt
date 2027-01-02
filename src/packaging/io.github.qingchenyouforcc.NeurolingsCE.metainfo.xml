@@ -17,10 +17,11 @@
         <name>qingchenyouforcc</name>
     </developer>
     <releases>
+        <release version="0.5.4" date="2027-01-02" />
         <release version="0.5.3" date="2026-08-12" />
     </releases>
-    <url type="homepage">https://github.com/qingchenyouforcc/NeurolingsCE</url>
-    <url type="contribute">https://github.com/qingchenyouforcc/NeurolingsCE</url>
-    <url type="bugtracker">https://github.com/qingchenyouforcc/NeurolingsCE/issues</url>
+    <url type="homepage">https://github.com/qingchenyouforcc/NeurolingsCE-Qt</url>
+    <url type="contribute">https://github.com/qingchenyouforcc/NeurolingsCE-Qt</url>
+    <url type="bugtracker">https://github.com/qingchenyouforcc/NeurolingsCE-Qt/issues</url>
     <content_rating type="oars-1.1" />
 </component>

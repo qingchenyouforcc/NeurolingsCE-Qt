@@ -7,7 +7,7 @@
 | 文件 | 作用 |
 |---|---|
 | GitHubUpdateManager.hpp | 声明更新状态、release 信息、下载/安装回调和管理器接口。 |
-| GitHubUpdateManager.cc | 请求 GitHub release 元数据，比较版本，下载更新文件并转交平台/安装逻辑，同时处理代理、错误和取消。 |
+| GitHubUpdateManager.cc | 从 GitHub Pages 的 /NeurolingsCE-Qt/update/latest.json 读取发布清单，比较版本，下载更新文件并转交平台/安装逻辑，同时处理代理、错误和取消。 |
 
 ## 阅读提示
 

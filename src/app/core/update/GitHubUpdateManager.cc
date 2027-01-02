@@ -48,10 +48,10 @@
 namespace {
 
 QString const kLatestReleaseUrl =
-    QStringLiteral("https://blog.qingchenyou.asia/NeurolingsCE/update/latest.json");
+    QStringLiteral("https://blog.qingchenyou.asia/NeurolingsCE-Qt/update/latest.json");
 
 QString const kGitHubReleaseLatestUrl =
-    QStringLiteral("https://github.com/qingchenyouforcc/NeurolingsCE/releases/latest");
+    QStringLiteral("https://github.com/qingchenyouforcc/NeurolingsCE-Qt/releases/latest");
 
 QString formatVersion(QString const& version)
 {
@@ -935,7 +935,7 @@ void GitHubUpdateManager::processLatestReleaseDocument(QByteArray const& bytes)
         QString tag = manifestObject.value(QStringLiteral("tag")).toString().trimmed();
         m_releaseUrl = tag.isEmpty()
             ? kGitHubReleaseLatestUrl
-            : QStringLiteral("https://github.com/qingchenyouforcc/NeurolingsCE/releases/tag/%1").arg(tag);
+            : QStringLiteral("https://github.com/qingchenyouforcc/NeurolingsCE-Qt/releases/tag/%1").arg(tag);
     }
     m_publishedAt = QDateTime::fromString(
         manifestObject.value(QStringLiteral("published_at")).toString(), Qt::ISODate);
