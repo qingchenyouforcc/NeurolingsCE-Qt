@@ -155,7 +155,7 @@ cmake -B build -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Release \
 cmake --build build -j$(sysctl -n hw.ncpu)
 ```
 
-   构建产物会输出到 `build/bin/`，包括 `NeurolingsCE`、`NeurolingsCE-cli` 以及测试可执行文件 `NeurolingsCETests`。
+   构建产物会输出到 `build/bin/`，包括 `NeurolingsCE` 和 `NeurolingsCE-cli`。使用 Debug 构建后，运行 `ctest --test-dir build -C Debug --output-on-failure` 验证分类、屏幕边界和 Codex 协议。
 
    如果使用 MacPorts，把 `Qt6_DIR` 改为 `/opt/local/libexec/qt6/lib/cmake/Qt6` 即可。
 

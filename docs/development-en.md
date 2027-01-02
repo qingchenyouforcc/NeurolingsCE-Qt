@@ -164,7 +164,7 @@ cmake -B build -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Release \
 cmake --build build -j$(sysctl -n hw.ncpu)
 ```
 
-   Output binaries land in `build/bin/`: `NeurolingsCE`, `NeurolingsCE-cli`, plus the `NeurolingsCETests` test runner.
+   Find `NeurolingsCE` and `NeurolingsCE-cli` in `build/bin/`. After a Debug build, run `ctest --test-dir build -C Debug --output-on-failure` to test categories, screen boundaries and the Codex protocol.
 
    For MacPorts, set `Qt6_DIR=/opt/local/libexec/qt6/lib/cmake/Qt6` instead.
 
